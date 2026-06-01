@@ -13,7 +13,9 @@ declare module 'vue' {
   export interface GlobalComponents {
     ElButton: typeof import('element-plus/es')['ElButton']
     ElConfigProvider: typeof import('element-plus/es')['ElConfigProvider']
+    HelloWorld: typeof import('./src/components/hello-world/index.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    Vertical2horizontal: typeof import('./src/components/vertical2horizontal/index.vue')['default']
   }
 }

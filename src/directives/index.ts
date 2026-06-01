@@ -1,0 +1,1 @@
+export { vObserver } from  '@/directives/vObserver'

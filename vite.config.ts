@@ -11,6 +11,7 @@ import { analyzer } from 'vite-bundle-analyzer'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: './',
   plugins: [
     vue(),
     vueDevTools(),
@@ -35,6 +36,13 @@ export default defineConfig({
       }
     }),
     Components({
+      // relative paths to the directory to search for components.
+      dirs: ['src/components'],
+      // valid file extensions for components.
+      extensions: ['vue'],
+      // search for subdirectories
+      deep: true,
+      dts: true,
       resolvers: [ElementPlusResolver({
         importStyle: "sass"
       })]
@@ -49,7 +57,7 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url))
     },
   },
- css: {
+  css: {
     preprocessorOptions: {
       scss: {
         additionalData: `@use "@/assets/styles/global/customVar.scss";@use "@/assets/styles/element/index.scss" as *;`
